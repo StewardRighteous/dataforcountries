@@ -54,7 +54,16 @@ const App = () => {
           <p>Too many matches, specify another filter </p>
         )}
         {countriesMatching.length <= 10 &&
-          countriesMatching.map((c) => <p key={c}>{c}</p>)}
+          countriesMatching.map((c) => (
+            <div key={c}>
+              {c}
+              <button
+                onClick={() => handleCountrySearch({ target: { value: c } })}
+              >
+                show
+              </button>
+            </div>
+          ))}
       </div>
     );
   }
